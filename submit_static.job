@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=vasp_static
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=20G
+#SBATCH --time=02:00:00
+
+module load anaconda3/2025.12
+module load vasp/6.5.1
+conda activate cms
+
+export ASE_VASP_COMMAND="srun vasp_std"
+
+PROJECT_DIR="/scratch/network/rd8921/mse423/FinalProject"
+
+cd "$PROJECT_DIR/vasp/$1/static"
+
+srun vasp_std > static_$1.out 2>&1

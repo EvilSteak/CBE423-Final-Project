@@ -1,0 +1,25 @@
+# Generate corrected NSCF INCARs for all materials
+for name in CsPbI3 CsPbBr3 CsPbCl3 CsSnI3 Cs2AgBiBr6 Cs2AgInCl6; do
+cat > vasp/$name/nscf/INCAR << EOF
+ALGO = Fast
+EDIFF = 1e-06
+ENCUT = 520.0
+GGA_COMPAT = False
+IBRION = -1
+ISIF = 0
+ISMEAR = 0
+LASPH = True
+LCHARG = False
+LORBIT = 11
+LWAVE = False
+NCORE = 4
+NEDOS = 2000
+NSW = 0
+PREC = Accurate
+SIGMA = 0.05
+SYSTEM = $name NSCF band structure
+ICHARG = 2
+NELM = 200
+EOF
+echo "INCAR written: $name/nscf"
+done

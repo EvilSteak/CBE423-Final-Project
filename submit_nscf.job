@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=vasp_nscf
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=32
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=60G
+#SBATCH --time=08:00:00
+
+module load vasp/6.5.1
+
+name=$1
+PROJECT_DIR="/scratch/network/rd8921/mse423/FinalProject"
+
+cd "$PROJECT_DIR/vasp/$name/nscf"
+
+srun vasp_std > nscf_${name}.out 2>&1

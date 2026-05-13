@@ -1,0 +1,20 @@
+# 1. Generate POTCARs
+bash generate_potcars.sh
+
+# 2. Submit static jobs
+for name in CsPbI3 CsPbBr3 CsPbCl3 CsSnI3 Cs2AgBiBr6 Cs2AgInCl6; do
+    sbatch submit_static.job $name
+done
+
+# 3. After static jobs finish, copy CHGCARs
+for name in CsPbI3 CsPbBr3 CsPbCl3 CsSnI3 Cs2AgBiBr6 Cs2AgInCl6; do
+    cp vasp/$name/static/CHGCAR vasp/$name/nscf/CHGCAR
+done
+
+# 6. Submit NSCF jobs
+for name in CsPbI3 CsPbBr3 CsPbCl3 CsSnI3 Cs2AgBiBr6 Cs2AgInCl6; do
+    sbatch submit_nscf.job $name
+done
+
+# 7. After NSCF jobs finish, download results locally
+# then run the band gap extraction locally
